@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Port Scanner UI</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Dynamic background elements -->
+    <div class="bg-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+    
+    <div class="container glass-panel">
+        <header>
+            <h1>Smart Port Scanner</h1>
+            <p>Real-Time Network Port Analysis Engine</p>
+        </header>
+
+        <section class="controls">
+            <div class="input-group">
+                <label for="host">Target Host or IP</label>
+                <input type="text" id="host" placeholder="e.g. google.com or 192.168.1.1" value="google.com">
+            </div>
+
+            <!-- Scan Modes selection -->
+            <div class="scan-modes">
+                <label class="mode-card">
+                    <input type="radio" name="scanMode" value="top100" checked>
+                    <div class="card-content">
+                        <h3>Top 100</h3>
+                        <p>Common Ports</p>
+                    </div>
+                </label>
+                <label class="mode-card">
+                    <input type="radio" name="scanMode" value="custom">
+                    <div class="card-content">
+                        <h3>Custom</h3>
+                        <p>Specific Ports</p>
+                    </div>
+                </label>
+                <label class="mode-card">
+                    <input type="radio" name="scanMode" value="range">
+                    <div class="card-content">
+                        <h3>Range</h3>
+                        <p>Start & End Ports</p>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Dynamic Input Areas based on mode -->
+            <div id="customInputs" class="dynamic-inputs hidden">
+                <div class="input-group">
+                    <label for="customPorts">Ports (comma-separated)</label>
+                    <input type="text" id="customPorts" placeholder="e.g. 21, 22, 80, 443">
+                </div>
+            </div>
+
+            <div id="rangeInputs" class="dynamic-inputs hidden">
+                <div class="input-group row">
+                    <div>
+                        <label for="rangeStart">Start Port</label>
+                        <input type="number" id="rangeStart" placeholder="1" min="1" max="65535" value="1">
+                    </div>
+                    <div>
+                        <label for="rangeEnd">End Port</label>
+                        <input type="number" id="rangeEnd" placeholder="1024" min="1" max="65535" value="1024">
+                    </div>
+                </div>
+            </div>
+
+            <button id="scanBtn" class="primary-btn">
+                <span class="btn-text">Initialize Scan</span>
+                <span class="loader hidden"></span>
+            </button>
+        </section>
+
+        <!-- Results Display -->
+        <section id="resultsSection" class="results-section hidden">
+            <!-- Analytics Overview -->
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <span class="label">Total Scanned</span>
+                    <span class="value" id="resTotal">0</span>
+                </div>
+                <div class="summary-card open">
+                    <span class="label">Open Ports</span>
+                    <span class="value" id="resOpen">0</span>
+                </div>
+                <div class="summary-card closed">
+                    <span class="label">Closed</span>
+                    <span class="value" id="resClosed">0</span>
+                </div>
+                <div class="summary-card filtered">
+                    <span class="label">Filtered/Timeout</span>
+                    <span class="value" id="resFiltered">0</span>
+                </div>
+                <div class="summary-card time">
+                    <span class="label">Scan Time</span>
+                    <span class="value" id="resTime">0s</span>
+                </div>
+            </div>
+
+            <!-- Detailed Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Port Number</th>
+                            <th>Status Indicator</th>
+                            <th>Identified Service</th>
+                            <th>Latency (ms)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        <!-- Populated dynamically by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Interface Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
